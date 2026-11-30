@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Class · MDC Small Talk</title>
+  <meta name="description" content="Interactive English conversation class for ESOL students.">
+  <meta name="theme-color" content="#0E6B4E">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row wrap">
+      <a href="index.html" class="home-link" aria-label="Home">‹</a>
+      <div class="top-title">
+        <span id="lessonNum" class="eyebrow">Class</span>
+        <strong id="lessonTitle">Loading…</strong>
+      </div>
+      <button type="button" id="esToggle" class="toggle" aria-pressed="false" aria-label="Spanish help">ES</button>
+      <button type="button" id="teacherToggle" class="toggle" aria-pressed="false" aria-label="Teacher mode" hidden>🧑‍🏫</button>
+    </div>
+    <nav id="steps" class="steps" aria-label="Class steps"></nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="center" style="padding: 40px 0;">Loading…</p>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/activities.js"></script>
+  <script src="lessons/registry.js"></script>
+  <script src="js/lesson.js"></script>
+</body>
+</html>

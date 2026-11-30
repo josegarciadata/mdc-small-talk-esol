@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>English Conversation · MDC Small Talk</title>
+  <meta name="description" content="Interactive English conversation classes for ESOL students in the MDC Small Talk club.">
+  <meta name="theme-color" content="#0E6B4E">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row wrap">
+      <div class="brand">💬 <strong>MDC Small Talk</strong></div>
+      <button type="button" id="esToggle" class="toggle" aria-pressed="false" aria-label="Spanish help">ES</button>
+      <button type="button" id="teacherToggle" class="toggle" aria-pressed="false" aria-label="Teacher mode" hidden>🧑‍🏫</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="home-hero">
+      <p class="eyebrow">ESOL Conversation Class</p>
+      <h1>Let’s talk in English!</h1>
+      <p class="lead">Practice speaking, learn useful words, and have fun together.</p>
+      <p class="es" lang="es">Practica hablar, aprende palabras útiles y diviértete en grupo.</p>
+    </section>
+
+    <div id="today"></div>
+    <div id="others"></div>
+
+    <div class="card teacher-only">
+      <p class="tb-title">🧑‍🏫 Modo profesor activo en este celular</p>
+      <p class="tb-help">Abre la clase para ver tus notas y el temporizador. Toca 🧑‍🏫 arriba para ocultarlos, o <a href="index.html?teacher=0">desactiva el modo profesor</a>.</p>
+    </div>
+  </main>
+
+  <footer class="wrap site-footer">
+    Volunteer conversation class for the MDC Small Talk club. Not an official Miami Dade College website.
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="js/core.js"></script>
+  <script src="lessons/registry.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var App = window.App;
+      var h = App.h;
+      App.Modes.init();
+      App.wireToggles();
+
+      var reg = (window.LESSON_REGISTRY || []).slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
+      if (!reg.length) return;
+
+      var now = new Date();
+      var today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      var past = reg.filter(function (l) { return l.date <= today; });
+      var main = past.length ? past[past.length - 1] : reg[0];
+      var label = main.date === today ? 'Today’s class' : (main.date > today ? 'Next class' : 'Latest class');
+
+      var href = 'lesson.html?id=' + encodeURIComponent(main.id);
+      var studentUrl = new URL(href, window.location.href).href;
+
+      document.getElementById('today').appendChild(h('div', null,
+        h('a', { class: 'lesson-card', href: href },
+          h('span', { class: 'lc-emoji', 'aria-hidden': 'true' }, main.emoji),
+          h('span', { class: 'lc-body' },
+            h('span', { class: 'eyebrow' }, label + ' · Class ' + main.number),
+            h('strong', { class: 'lc-title' }, main.title),
+            main.titleEs ? h('span', { class: 'es', lang: 'es' }, main.titleEs) : null,
+            h('span', { class: 'lc-date' }, App.formatDate(main.date))),
+          h('span', { class: 'lc-go', 'aria-hidden': 'true' }, '›')),
+        h('button', {
+          type: 'button', class: 'btn btn-block',
+          onclick: function () { App.showQR(studentUrl, main.title); }
+        }, '📱 Share with QR')));
+
+      var others = reg.filter(function (l) { return l !== main; }).reverse();
+      if (others.length) {
+        document.getElementById('others').appendChild(h('div', { class: 'card' },
+          h('h2', { class: 'h3' }, 'Other classes'),
+          h('ul', { class: 'lesson-list' }, others.map(function (l) {
+            return h('li', null, h('a', { href: 'lesson.html?id=' + encodeURIComponent(l.id) },
+              h('span', { 'aria-hidden': 'true' }, l.emoji),
+              h('span', null, 'Class ' + l.number + ': ' + l.title)));
+          }))));
+      }
+    })();
+  </script>
+</body>
+</html>
