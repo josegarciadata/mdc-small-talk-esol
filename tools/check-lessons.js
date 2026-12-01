@@ -28,7 +28,7 @@ const text = (t) => (typeof t === 'string' ? t : t && t.en);
 (registry || []).forEach((entry) => {
   const where = entry.id || '(no id)';
   ['id', 'number', 'title', 'date', 'emoji', 'file'].forEach((k) => { if (entry[k] == null) err(where, 'registry entry missing ' + k); });
-  const file = path.join(root, entry.file || '');
+  const file = path.join(root, (entry.file || '').split('?')[0]);
   if (!fs.existsSync(file)) { err(where, 'file not found: ' + entry.file); return; }
 
   ctx.lessons = [];

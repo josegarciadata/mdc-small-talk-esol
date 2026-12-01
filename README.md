@@ -25,7 +25,8 @@ El botón 🧑‍🏫 de arriba muestra u oculta todo eso. Para desactivarlo, ab
 1. Copia `lessons/01-holidays-traditions.js` como `lessons/NN-tema.js` y cambia `id`, `number`, `date` y el contenido. Al inicio del archivo se explican los tipos de actividad.
 2. Agrega la clase a `lessons/registry.js`.
 3. Revisa con `node tools/check-lessons.js`.
-4. Publica con `git add . && git commit -m "Clase NN" && git push`. GitHub Pages la sube en aproximadamente 1 minuto.
+4. Si cambiaste CSS o JS, sube el número de versión (`?v=2` → `?v=3`) en `index.html`, `lesson.html` y `lessons/registry.js`, para que los celulares no usen la copia vieja.
+5. Publica con `git add . && git commit -m "Clase NN" && git push`. GitHub Pages la sube en aproximadamente 1 minuto.
 
 ## Estructura
 
