@@ -1,32 +1,71 @@
 # MDC Small Talk – Clases de conversación (ESOL)
 
-Mini sitio para celular con clases interactivas de inglés de 45 a 60 min. Los estudiantes lo abren con un QR o un link.
+Clases interactivas de inglés para el club de conversación **MDC Small Talk**. Están pensadas para estudiantes ESOL de nivel medio-bajo y se usan **solo desde el celular**: los estudiantes las abren con un QR o un link.
 
-## Probar en local
+🌐 **Sitio:** https://josegarciadata.github.io/mdc-small-talk-esol/
+
+## Clases
+
+| # | Fecha | Tema | Link |
+|---|---|---|---|
+| 1 | 2026-12-01 | 🎄 Holidays & Traditions | [Abrir](https://josegarciadata.github.io/mdc-small-talk-esol/lesson.html?id=holidays-traditions) |
+
+## Crear una clase nueva
 
 ```bash
+# 1. Crear el archivo desde la plantilla (también la agrega a registry.js)
+node tools/new-lesson.js 2 food-restaurants 2026-12-08 "Food & Restaurants" "Comida y restaurantes" 🍽️
+
+# 2. Editar lessons/02-food-restaurants.js: borra los bloques que no uses y llena el contenido
+
+# 3. Revisar que todo esté bien
+node tools/check-lessons.js
+
+# 4. Probar en local y abrir http://localhost:8000
 python3 -m http.server 8000
-# abrir http://localhost:8000
+
+# 5. Publicar (GitHub Pages lo sube en ~1 minuto)
+node tools/bump-version.js
+git add -A && git commit -m "Clase 2: Food & Restaurants" && git push
 ```
 
-También funciona con doble clic en `index.html`.
+Después agrega la clase a la tabla de arriba.
 
-## Agregar una clase nueva
+## Actividades disponibles
 
-1. Copia `lessons/01-holidays-traditions.js` como `lessons/NN-tema.js` y cambia `id`, `number`, `date` y el contenido. Al inicio del archivo se explican los tipos de actividad.
-2. Agrega la clase a `lessons/registry.js`.
-3. Revisa con `node tools/check-lessons.js`.
-4. Si cambiaste CSS o JS, sube el número de versión (`?v=2` → `?v=3`) en `index.html`, `lesson.html` y `lessons/registry.js`, para que los celulares no usen la copia vieja.
-5. Publica con `git add . && git commit -m "Clase NN" && git push`. GitHub Pages la sube en aproximadamente 1 minuto.
+Todas tienen un ejemplo en [lessons/_template.js](lessons/_template.js).
+
+| Tipo | Qué hace |
+|---|---|
+| `prompt` | Una pregunta para el grupo, con frases modelo |
+| `emojiGuess` | Tarjetas numeradas de emojis: adivinar y tocar para ver la respuesta |
+| `flashcards` | Palabras con emoji, audio, ejemplo y modo "Quiz me" |
+| `quiz` | Opción múltiple con respuesta inmediata |
+| `dialogue` | Diálogo con audio y modo "Make it yours" |
+| `questionDeck` | Mazo de preguntas al azar (🟢 Easy / 🟡 Challenge) |
+| `bingo` | "Find someone who…" con nombres |
+| `wouldYouRather` | Elegir A o B y explicar por qué |
+| `wordRecap` | Repaso de todas las palabras de la clase |
+| `feedback` | Votación a mano alzada al final |
 
 ## Estructura
 
-| Ruta | Qué es |
-|---|---|
-| `index.html` | Portada: la clase de hoy y el QR |
-| `lesson.html` | Reproductor de clases (`?id=...`) |
-| `js/core.js` | Audio, botón ES, QR |
-| `js/activities.js` | Las actividades: flashcards, quiz, diálogo, bingo… |
-| `js/lesson.js` | Arma la clase paso a paso |
-| `lessons/` | Una clase por archivo + `registry.js` |
-| `planning/` | Notas privadas (no se publica, está en `.gitignore`) |
+```
+index.html            Portada: la clase más reciente + botón de QR
+lesson.html           Reproductor de clases (lesson.html?id=...)
+css/styles.css        Estilos (pensados para celular, con modo oscuro)
+js/core.js            Audio, botón ES, QR, utilidades
+js/activities.js      Las actividades de la tabla de arriba
+js/lesson.js          Arma la clase paso a paso
+lessons/
+  registry.js         Lista de clases publicadas
+  _template.js        Plantilla con un ejemplo de cada actividad
+  NN-tema.js          Una clase por archivo
+tools/
+  new-lesson.js       Crea una clase nueva desde la plantilla
+  check-lessons.js    Valida las clases, la plantilla y la versión
+  bump-version.js     Sube ?v=N para que los celulares no usen copias viejas
+planning/             Notas privadas: NO se publican (.gitignore)
+```
+
+No hay que instalar nada, solo Node.js para los scripts de `tools/`. El sitio es HTML, CSS y JS sin frameworks.

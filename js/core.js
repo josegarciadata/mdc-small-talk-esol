@@ -242,8 +242,8 @@
   }
 
   /* ---------- Modes: Spanish help + teacher mode ---------- */
-  // Teacher mode is enabled once with ?teacher=1 (and turned off with ?teacher=0),
-  // so students never see the teacher button.
+  // Spanish help toggle. Teacher mode was removed; its getters stay false so
+  // older activity code that checks them keeps working.
   const Modes = {
     init() {
       // Teacher mode is turned off: clear any flag saved on this phone earlier.
@@ -283,135 +283,6 @@
     document.addEventListener('modes:change', sync);
     sync();
   }
-
-  /* ---------- Teacher timer ---------- */
-  const Timer = {
-    el: null, display: null, label: null, startBtn: null,
-    total: 0, remaining: 0, endAt: 0, running: false, tick: null, ctx: null, wake: null,
-    mount() {
-      if (this.el) return;
-      this.display = h('span', { class: 'timer-time' }, '00:00');
-      this.label = h('span', { class: 'timer-label' }, '');
-      this.startBtn = h('button', { type: 'button', class: 'tbtn tbtn-main', 'aria-label': 'Start timer', onclick: () => this.toggle() }, '▶');
-      this.el = h('div', { class: 'timer-bar teacher-only', role: 'region', 'aria-label': 'Teacher timer' },
-        h('span', { class: 'timer-icon', 'aria-hidden': 'true' }, '⏱'),
-        this.display,
-        this.startBtn,
-        h('button', { type: 'button', class: 'tbtn', 'aria-label': 'Reset timer', onclick: () => this.reset() }, '↺'),
-        h('button', { type: 'button', class: 'tbtn', 'aria-label': 'Add one minute', onclick: () => this.add(60) }, '+1'),
-        this.label);
-      document.body.appendChild(this.el);
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && this.running) {
-          this.update();
-          this.keepAwake(true);
-        }
-      });
-    },
-    preset(minutes, label) {
-      this.total = Math.round((minutes || 0) * 60);
-      this.remaining = this.total;
-      this.label.textContent = label || '';
-      this.el.classList.remove('done');
-      this.render();
-    },
-    toggle() { if (this.running) this.pause(); else this.start(); },
-    start() {
-      if (this.remaining <= 0) this.remaining = this.total;
-      if (this.remaining <= 0) return;
-      this.unlockAudio();
-      this.endAt = Date.now() + this.remaining * 1000;
-      this.running = true;
-      this.startBtn.textContent = '⏸';
-      this.startBtn.setAttribute('aria-label', 'Pause timer');
-      this.el.classList.remove('done');
-      this.el.classList.add('running');
-      clearInterval(this.tick);
-      this.tick = setInterval(() => this.update(), 250);
-      this.update();
-      this.keepAwake(true);
-    },
-    pause() {
-      if (this.running) this.remaining = Math.max(0, Math.round((this.endAt - Date.now()) / 1000));
-      this.running = false;
-      clearInterval(this.tick);
-      this.startBtn.textContent = '▶';
-      this.startBtn.setAttribute('aria-label', 'Start timer');
-      this.el.classList.remove('running');
-      this.render();
-      this.keepAwake(false);
-    },
-    reset() {
-      this.pause();
-      this.remaining = this.total;
-      this.el.classList.remove('done');
-      this.render();
-    },
-    add(sec) {
-      if (this.running) this.endAt += sec * 1000;
-      else this.remaining += sec;
-      this.el.classList.remove('done');
-      this.update();
-      this.render();
-    },
-    update() {
-      if (!this.running) return;
-      this.remaining = Math.max(0, Math.round((this.endAt - Date.now()) / 1000));
-      this.render();
-      if (this.remaining <= 0) this.finish();
-    },
-    finish() {
-      this.pause();
-      this.el.classList.add('done');
-      this.alarm();
-    },
-    render() {
-      const r = Math.max(0, this.remaining);
-      const m = Math.floor(r / 60);
-      const s = r % 60;
-      this.display.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-    },
-    unlockAudio() {
-      try {
-        if (!this.ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) this.ctx = new AC();
-        }
-        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-      } catch (e) { this.ctx = null; }
-    },
-    alarm() {
-      try { if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]); } catch (e) { /* ignore */ }
-      const ctx = this.ctx;
-      if (!ctx) return;
-      try {
-        const t0 = ctx.currentTime;
-        [0, 0.4, 0.8].forEach((dt) => {
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
-          o.type = 'sine';
-          o.frequency.value = 880;
-          o.connect(g);
-          g.connect(ctx.destination);
-          g.gain.setValueAtTime(0.0001, t0 + dt);
-          g.gain.exponentialRampToValueAtTime(0.5, t0 + dt + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 0.3);
-          o.start(t0 + dt);
-          o.stop(t0 + dt + 0.32);
-        });
-      } catch (e) { /* ignore */ }
-    },
-    keepAwake(on) {
-      try {
-        if (on && 'wakeLock' in navigator) {
-          navigator.wakeLock.request('screen').then((w) => { this.wake = w; }, () => {});
-        } else if (!on && this.wake) {
-          this.wake.release().then(() => {}, () => {});
-          this.wake = null;
-        }
-      } catch (e) { /* ignore */ }
-    }
-  };
 
   /* ---------- QR code dialog ---------- */
   function showQR(url, title) {
@@ -456,7 +327,7 @@
 
   window.App = {
     h, setKids, Store, plain, rich, en, bi, shuffle, formatDate,
-    Speech, speakBtn, framesBox, toast, copyText, Modes, wireToggles, Timer, showQR,
+    Speech, speakBtn, framesBox, toast, copyText, Modes, wireToggles, showQR,
     activities: {}
   };
 })();

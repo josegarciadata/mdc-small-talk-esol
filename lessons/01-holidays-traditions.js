@@ -2,7 +2,7 @@
  *
  * HOW A CLASS FILE WORKS
  * - Each item in `sections` is one block of the class (one step on the phone).
- *   minutes = 60-min plan, minutes45 = 45-min plan, teacher = notes only visible in teacher mode.
+ *   minutes = planned time for the block (shown nowhere; used only for planning).
  * - Each item in `activities` has a `type` that js/activities.js knows how to draw:
  *   prompt, emojiGuess, flashcards, quiz, dialogue, questionDeck, bingo, wouldYouRather,
  *   errorClinic, wordRecap, feedback.
@@ -23,31 +23,6 @@ registerLesson({
     { en: 'Use the present simple: “We usually…”, “People in my country…”', es: 'Usar el presente simple: “Normalmente nosotros…”, “En mi país la gente…”' }
   ],
 
-  teacher: {
-    before: [
-      'Abre esta clase en tu celular una vez con el link de profesor (termina en *?teacher=1*). Queda guardado: verás estas notas y el temporizador.',
-      'Sube el volumen y prueba un 🔊. Lleva el celular cargado.',
-      'Cuando lleguen: en la portada toca *📱 Share with QR* y muestra tu pantalla para que escaneen.',
-      'Pide que suban el volumen de su celular para escuchar 🔊 en parejas.',
-      'Si el número es impar, haz un trío o participa tú como pareja.'
-    ],
-    techniques: [
-      '*Regla 70/30:* ellos hablan el 70% del tiempo. Tú modelas una vez y das paso.',
-      '*Regla del follow-up:* después de cada respuesta, una pregunta más (“Why?”, “Who with?”, “What about you?”).',
-      '*Wait time:* cuenta 5–7 segundos en silencio antes de ayudar.',
-      '*No interrumpas para corregir:* haz recast (repite la frase bien, con naturalidad) y anota el error para el bloque 6.',
-      '*Personaliza:* conecta todo con su país y con su vida en Miami.',
-      'El español es apoyo (botón ES), no el idioma de la clase.'
-    ],
-    planB: [
-      'Abre la clase en tu celular ANTES de empezar: queda cargada aunque se caiga la señal.',
-      'Warm-up: describe los emojis en voz alta (“a tree, a gift, Santa…”) y que adivinen.',
-      'Key words: tú dices la palabra y el ejemplo; ellos repiten en coro.',
-      'Talk time: tú lees las preguntas en voz alta y ellos conversan en parejas.',
-      'Bingo: cada uno escribe los 9 “Find someone who…” en la app de Notas o en un papel.'
-    ]
-  },
-
   sections: [
     /* ───────────── 1. WARM-UP ───────────── */
     {
@@ -56,22 +31,6 @@ registerLesson({
       title: 'Guess the Holiday',
       titleEs: 'Adivina la fiesta',
       minutes: 8,
-      minutes45: 6,
-      teacher: {
-        steps: [
-          'Mientras llegan: muestra el QR (portada → *Share with QR*). Todos abren la clase.',
-          'Pregunta abierta: cada persona dice UNA palabra sobre diciembre y por qué. Repite la palabra con entusiasmo; si hay error, haz recast.',
-          'Emoji game: en grupo dicen en voz alta qué fiesta es ANTES de tocar la tarjeta. Luego tocan para comprobar.',
-          'Con cada fiesta, una pregunta rápida: “Do you celebrate it?” / “Is it popular in your country?”'
-        ],
-        say: [
-          'Good afternoon, everyone! Today we are going to talk about holidays and traditions.',
-          'December in one word. What word comes to your mind? … Why?',
-          'Look at the emojis. What holiday is it? Say it first, then tap!'
-        ],
-        tip: 'Ve en orden por los números: “Card number 1. What holiday is it?” En la tarjeta 7 (Maslenitsa), invita a la persona de Rusia a explicarla: “Can you tell us about it?” Si nadie conoce una fiesta (Hanukkah, Lunar New Year), pregunta primero: “Does anyone know this holiday?” y si nadie sabe, da una frase corta y sigue.',
-        short: 'Haz solo 5 tarjetas.'
-      },
       activities: [
         {
           type: 'prompt',
@@ -107,21 +66,6 @@ registerLesson({
       title: 'Key Words',
       titleEs: 'Palabras clave',
       minutes: 10,
-      minutes45: 8,
-      teacher: {
-        steps: [
-          'Escuchar y repetir (3 min): pasa las tarjetas con ›; cada palabra suena sola. Todos repiten en coro. Marca el acento: CEL-e-brate, tra-DI-tion, DEC-o-rate, MID-night, res-o-LU-tion.',
-          'Parejas (4 min): activan *🙈 Quiz me* (solo se ve el emoji). A dice la palabra, B toca para comprobar. Cambian.',
-          'Quick quiz (3 min): resuelven las 5 preguntas en parejas. Pregunta: “Who got 5 out of 5?”'
-        ],
-        say: [
-          'Listen and repeat: celebrate… celebrate!',
-          'Work with a partner. Look at the emoji. What’s the word?',
-          'Now the quiz. Do it together!'
-        ],
-        tip: 'Personaliza rápido con algunas palabras: “Do you make a wish at midnight?” “Who decorates the house in your family?”',
-        short: 'Salta *Quiz me* y haz directo el quiz.'
-      },
       activities: [
         {
           type: 'flashcards',
@@ -166,22 +110,6 @@ registerLesson({
       title: 'Holiday Question Cards',
       titleEs: 'Tarjetas de preguntas',
       minutes: 15,
-      minutes45: 12,
-      teacher: {
-        steps: [
-          'Forma parejas (o un trío). A toca *Draw a card* y pregunta; B responde; A hace UNA pregunta de seguimiento (botones de abajo). Luego cambian.',
-          'Empiezan con 🟢 Easy. Quien quiera más reto cambia a 🟡 Challenge.',
-          'A mitad del bloque (~7 min) di “Change partners!” para que hablen con otra persona.',
-          'Tú circulas: escucha, anima y ANOTA errores frecuentes en el bloque 6 (Wrap-up → *Tus notas*). No interrumpas.'
-        ],
-        say: [
-          'Work in pairs. Person A, draw a card and ask. Person B, answer. Then ask a follow-up question: Why? Who with?',
-          'Time to change partners!',
-          'Can you tell me more?'
-        ],
-        tip: 'Si una pareja termina rápido: “Ask TWO follow-up questions for each card.” Si alguien responde con una sola palabra, pide la frase completa con un frame: “In my country, we usually…”',
-        short: '12 minutos, sin cambio de parejas.'
-      },
       activities: [
         {
           type: 'questionDeck',
