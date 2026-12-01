@@ -7,6 +7,6 @@ window.LESSON_REGISTRY = [
     titleEs: 'Fiestas y tradiciones',
     date: '2026-12-01',
     emoji: '🎄',
-    file: 'lessons/01-holidays-traditions.js?v=2'
+    file: 'lessons/01-holidays-traditions.js?v=3'
   }
 ];

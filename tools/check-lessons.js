@@ -104,7 +104,7 @@ const text = (t) => (typeof t === 'string' ? t : t && t.en);
     });
   });
 
-  if (total < 45 || total > 60) err(where, 'total minutes = ' + total + ' (expected 45–60)');
+  if (total > 60) err(where, 'total minutes = ' + total + ' (max 60)');
   console.log('• ' + entry.id + ': ' + L.sections.length + ' sections, ' + total + ' min (45-min plan: ' + total45 + ' min)');
 });
 

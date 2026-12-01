@@ -246,14 +246,14 @@
   // so students never see the teacher button.
   const Modes = {
     init() {
-      const p = new URLSearchParams(window.location.search).get('teacher');
-      if (p === '1') { Store.set('teacherEnabled', true); Store.set('teacher', true); }
-      if (p === '0') { Store.set('teacherEnabled', false); Store.set('teacher', false); }
+      // Teacher mode is turned off: clear any flag saved on this phone earlier.
+      Store.remove('teacherEnabled');
+      Store.remove('teacher');
       this.apply();
     },
     get es() { return !!Store.get('es', false); },
-    get teacherEnabled() { return !!Store.get('teacherEnabled', false); },
-    get teacher() { return this.teacherEnabled && !!Store.get('teacher', false); },
+    get teacherEnabled() { return false; },
+    get teacher() { return false; },
     setEs(v) { Store.set('es', !!v); this.apply(); },
     setTeacher(v) { Store.set('teacher', !!v); this.apply(); },
     apply() {

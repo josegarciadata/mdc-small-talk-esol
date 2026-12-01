@@ -5,7 +5,7 @@
   'use strict';
   const App = window.App;
   const h = App.h, setKids = App.setKids, bi = App.bi, rich = App.rich;
-  const Modes = App.Modes, Timer = App.Timer, Speech = App.Speech;
+  const Modes = App.Modes, Speech = App.Speech;
 
   const main = document.getElementById('main');
   const registry = window.LESSON_REGISTRY || [];
@@ -15,7 +15,6 @@
 
   Modes.init();
   App.wireToggles();
-  Timer.mount();
 
   function message(title, text) {
     return h('div', { class: 'card center' },
@@ -43,47 +42,6 @@
   script.onerror = () => setKids(main, message('Could not load the class', 'Check your internet connection and reload.'));
   document.body.appendChild(script);
 
-  /* ---------- teacher notes ---------- */
-  function noteList(title, items) {
-    if (!items || !items.length) return null;
-    return h('div', { class: 'tn-block' },
-      h('p', { class: 'tn-title' }, title),
-      h('ul', null, items.map((x) => h('li', null, rich(x)))));
-  }
-
-  function teacherNote(s) {
-    const t = s.teacher;
-    if (!t) return null;
-    return h('details', { class: 'teacher-note teacher-only', open: true },
-      h('summary', null, '🧑‍🏫 Notas para ti · ' + s.minutes + ' min'),
-      t.steps ? h('ol', null, t.steps.map((x) => h('li', null, rich(x)))) : null,
-      t.say ? h('div', { class: 'say' },
-        h('p', { class: 'tn-title' }, 'Di en inglés:'),
-        t.say.map((x) => h('blockquote', null, '“' + x + '”'))) : null,
-      t.tip ? h('p', { class: 'tn-tip' }, '💡 ', rich(t.tip)) : null,
-      t.short ? h('p', { class: 'tn-short' }, '⏱ Versión 45 min (' + s.minutes45 + ' min): ', rich(t.short)) : null);
-  }
-
-  function teacherOverview(lesson) {
-    const t = lesson.teacher || {};
-    const sum = (k) => lesson.sections.reduce((n, s) => n + (s[k] || 0), 0);
-    return h('details', { class: 'teacher-note teacher-only', open: true },
-      h('summary', null, '🧑‍🏫 Guía para ti: plan de la clase'),
-      h('table', { class: 'timeline' },
-        h('thead', null, h('tr', null,
-          h('th', null, 'Bloque'), h('th', { class: 'num' }, '60′'), h('th', { class: 'num' }, '45′'))),
-        h('tbody', null, lesson.sections.map((s, i) => h('tr', null,
-          h('td', null, (i + 1) + '. ' + s.icon + ' ' + s.title),
-          h('td', { class: 'num' }, s.minutes + '′'),
-          h('td', { class: 'num' }, (s.minutes45 != null ? s.minutes45 : '–') + '′')))),
-        h('tfoot', null, h('tr', null,
-          h('td', null, 'Total'), h('td', { class: 'num' }, sum('minutes') + '′'), h('td', { class: 'num' }, sum('minutes45') + '′')))),
-      noteList('✅ Antes de empezar', t.before),
-      noteList('🗣️ Técnicas para que hablen más', t.techniques),
-      noteList('📵 Plan B sin internet', t.planB),
-      h('p', { class: 'tn-small' }, 'El temporizador de abajo se ajusta solo al tiempo de cada bloque. Toca ▶ para empezar. Para ocultar estas notas, toca 🧑‍🏫 arriba.'));
-  }
-
   /* ---------- steps ---------- */
   function startStep(lesson) {
     const el = h('section', { class: 'step', 'aria-labelledby': 'h-start' },
@@ -92,7 +50,6 @@
         h('p', { class: 'eyebrow' }, 'Class ' + lesson.number + ' · ' + App.formatDate(lesson.date)),
         h('h1', { id: 'h-start' }, lesson.title),
         lesson.titleEs ? h('p', { class: 'es hero-es', lang: 'es' }, lesson.titleEs) : null),
-      teacherOverview(lesson),
       h('div', { class: 'card' },
         h('h2', { class: 'h3' }, '🎯 Today you will…'),
         h('ul', { class: 'goals' }, lesson.objectives.map((o) => bi(o, 'li')))),
@@ -128,7 +85,6 @@
           h('p', { class: 'eyebrow' }, 'Step ' + n + ' of ' + lesson.sections.length),
           h('h2', { id: 'h-' + n }, s.title),
           s.titleEs ? h('p', { class: 'es', lang: 'es' }, s.titleEs) : null)),
-      teacherNote(s),
       (s.activities || []).map((a, ai) => renderActivity(a, {
         lesson: lesson, section: s, sectionIndex: i, key: lesson.id + ':' + i + ':' + ai
       })));
@@ -175,7 +131,6 @@
         window.history.replaceState(null, '', window.location.pathname + window.location.search + '#step-' + i);
       }
       if (i !== current) Speech.stop();
-      if (steps[i].minutes && !Timer.running) Timer.preset(steps[i].minutes, steps[i].icon + ' ' + steps[i].short);
       current = i;
     }
 

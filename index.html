@@ -10,14 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-row wrap">
       <div class="brand">💬 <strong>MDC Small Talk</strong></div>
       <button type="button" id="esToggle" class="toggle" aria-pressed="false" aria-label="Spanish help">ES</button>
-      <button type="button" id="teacherToggle" class="toggle" aria-pressed="false" aria-label="Teacher mode" hidden>🧑‍🏫</button>
     </div>
   </header>
 
@@ -31,11 +30,6 @@
 
     <div id="today"></div>
     <div id="others"></div>
-
-    <div class="card teacher-only">
-      <p class="tb-title">🧑‍🏫 Modo profesor activo en este celular</p>
-      <p class="tb-help">Abre la clase para ver tus notas y el temporizador. Toca 🧑‍🏫 arriba para ocultarlos, o <a href="index.html?teacher=0">desactiva el modo profesor</a>.</p>
-    </div>
   </main>
 
   <footer class="wrap site-footer">
@@ -43,8 +37,8 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
-  <script src="js/core.js?v=2"></script>
-  <script src="lessons/registry.js?v=2"></script>
+  <script src="js/core.js?v=3"></script>
+  <script src="lessons/registry.js?v=3"></script>
   <script>
     (function () {
       'use strict';
