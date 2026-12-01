@@ -78,8 +78,7 @@ registerLesson({
           label: 'Let’s start!',
           text: { en: 'December in one word: what word comes to your mind?', es: 'Diciembre en una palabra: ¿qué palabra se te viene a la mente?' },
           frames: [
-            { en: 'For me, December is ___.', es: 'Para mí, diciembre es ___.' },
-            { en: 'My word is ___ because ___.', es: 'Mi palabra es ___ porque ___.' }
+            { en: 'For me, December is ___.', es: 'Para mí, diciembre es ___.' }
           ]
         },
         {
