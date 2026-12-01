@@ -269,8 +269,8 @@ main { padding-top: 12px; padding-bottom: 32px; }
 .emoji-card {
   font: inherit;
   color: var(--text);
-  min-height: 132px;
-  padding: 12px 8px;
+  min-height: 140px;
+  padding: 40px 8px 12px;
   border-radius: 16px;
   border: 2px solid var(--border);
   background: var(--surface);
@@ -281,6 +281,23 @@ main { padding-top: 12px; padding-bottom: 32px; }
   gap: 6px;
   text-align: center;
   cursor: pointer;
+  position: relative;
+}
+.emoji-num {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
 }
 .emoji-big { font-size: 36px; line-height: 1.15; letter-spacing: 2px; }
 .emoji-q { font-size: 14px; color: var(--muted); }

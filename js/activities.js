@@ -55,8 +55,9 @@
 
   /* ---------- emojiGuess: tap the emoji card to reveal the answer ---------- */
   A.emojiGuess = function (a) {
-    const cards = a.items.map((it) => {
-      const btn = h('button', { type: 'button', class: 'emoji-card', 'aria-expanded': 'false' },
+    const cards = a.items.map((it, i) => {
+      const btn = h('button', { type: 'button', class: 'emoji-card', 'aria-expanded': 'false', 'aria-label': 'Card ' + (i + 1) },
+        h('span', { class: 'emoji-num', 'aria-hidden': 'true' }, String(i + 1)),
         h('span', { class: 'emoji-big', 'aria-hidden': 'true' }, it.emoji),
         h('span', { class: 'emoji-q' }, a.cardPrompt || 'What is it?'),
         h('span', { class: 'emoji-a' },

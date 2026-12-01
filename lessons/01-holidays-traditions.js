@@ -69,7 +69,7 @@ registerLesson({
           'December in one word. What word comes to your mind? … Why?',
           'Look at the emojis. What holiday is it? Say it first, then tap!'
         ],
-        tip: 'Si nadie conoce una fiesta (Diwali, Hanukkah), pregunta primero: “Does anyone know this holiday?” Si nadie sabe, da una frase corta y sigue.',
+        tip: 'Ve en orden por los números: “Card number 1. What holiday is it?” En la tarjeta 7 (Maslenitsa), invita a la persona de Rusia a explicarla: “Can you tell us about it?” Si nadie conoce una fiesta (Hanukkah, Lunar New Year), pregunta primero: “Does anyone know this holiday?” y si nadie sabe, da una frase corta y sigue.',
         short: 'Haz solo 5 tarjetas.'
       },
       activities: [
@@ -93,8 +93,8 @@ registerLesson({
             { emoji: '👑🐪🎁', answer: 'Three Kings Day', es: 'Día de Reyes', fact: 'January 6' },
             { emoji: '🕎🕯️🍩', answer: 'Hanukkah', es: 'Janucá', fact: '8 nights · usually in December' },
             { emoji: '🏮🧧🐉', answer: 'Lunar New Year', es: 'Año Nuevo Lunar', fact: 'January or February' },
-            { emoji: '🪔✨🍬', answer: 'Diwali', es: 'Diwali, la fiesta de las luces', fact: 'October or November · India' },
-            { emoji: '🎭💃🥁', answer: 'Carnival', es: 'Carnaval', fact: 'February or March' }
+            { emoji: '🥞☀️🔥', answer: 'Maslenitsa', es: 'Máslenitsa, la semana de los blinis', fact: 'Pancake week · end of winter · Russia' },
+            { emoji: '💀🌼🕯️', answer: 'Day of the Dead', es: 'Día de Muertos', fact: 'November 1–2 · Mexico' }
           ]
         }
       ]
