@@ -53,6 +53,7 @@ Todas tienen un ejemplo en [lessons/_template.js](lessons/_template.js).
 ```
 index.html            Portada: la clase más reciente + botón de QR
 lesson.html           Reproductor de clases (lesson.html?id=...)
+club.html             Presentación del club (2 diapositivas, para estudiantes y staff)
 css/styles.css        Estilos (pensados para celular, con modo oscuro)
 js/core.js            Audio, botón ES, QR, utilidades
 js/activities.js      Las actividades de la tabla de arriba
